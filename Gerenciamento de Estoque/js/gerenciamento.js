@@ -1,3 +1,13 @@
+// Escapa caracteres especiais para que dados vindos do banco nunca sejam executados como HTML
+function escaparHtml(valor) {
+    return String(valor ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+}
+
 document.addEventListener('DOMContentLoaded', () => {
     const corpoTabela = document.getElementById('corpoTabela');
     
@@ -7,13 +17,17 @@ document.addEventListener('DOMContentLoaded', () => {
         
         for (let id in produtos) {
             const produto = produtos[id];
+            const nome = escaparHtml(produto.nome);
+            const codigo = escaparHtml(produto.codigo);
+            const quantidade = escaparHtml(produto.quantidade);
+            const preco = Number(produto.preco) || 0;
             const linha = document.createElement('tr');
             
             linha.innerHTML = `
-                <td><span id="nome-display-${id}">${produto.nome}</span><input type="text" value="${produto.nome}" id="nome-${id}" style="display:none;" /></td>
-                <td><span id="codigo-display-${id}">${produto.codigo}</span><input type="text" value="${produto.codigo}" id="codigo-${id}" style="display:none;" /></td>
-                <td><span id="quantidade-display-${id}">${produto.quantidade}</span><input type="number" value="${produto.quantidade}" id="quantidade-${id}" style="display:none;" /></td>
-                <td><span id="preco-display-${id}">R$ ${produto.preco.toFixed(2)}</span><input type="text" value="${produto.preco}" id="preco-${id}" style="display:none;" /></td>
+                <td><span id="nome-display-${id}">${nome}</span><input type="text" value="${nome}" id="nome-${id}" style="display:none;" /></td>
+                <td><span id="codigo-display-${id}">${codigo}</span><input type="text" value="${codigo}" id="codigo-${id}" style="display:none;" /></td>
+                <td><span id="quantidade-display-${id}">${quantidade}</span><input type="number" value="${quantidade}" id="quantidade-${id}" style="display:none;" /></td>
+                <td><span id="preco-display-${id}">R$ ${preco.toFixed(2).replace('.', ',')}</span><input type="text" value="${preco.toFixed(2).replace('.', ',')}" id="preco-${id}" style="display:none;" /></td>
                 <td>
                     <button onclick="editarProduto('${id}', this)">Editar</button>
                     <button onclick="salvarProduto('${id}')" style="display:none;" id="salvar-${id}">Salvar</button>
@@ -47,7 +61,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const nome = document.getElementById(`nome-${id}`).value;
         const codigo = document.getElementById(`codigo-${id}`).value;
         const quantidade = parseInt(document.getElementById(`quantidade-${id}`).value);
-        const preco = parseFloat(document.getElementById(`preco-${id}`).value);
+        const preco = parseFloat(document.getElementById(`preco-${id}`).value.replace(',', '.'));
 
         const produtoAtualizado = {
             nome,

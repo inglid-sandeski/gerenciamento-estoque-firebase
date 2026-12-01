@@ -10,6 +10,7 @@ Aplicação web para cadastrar, consultar, editar e excluir produtos de um estoq
 * **Lista do estoque** em tabela, carregada do banco.
 * **Edição na própria linha:** os campos da tabela viram inputs, e o botão Salvar atualiza só aquele produto.
 * **Exclusão** com confirmação.
+* **Dados exibidos com segurança:** os valores vindos do banco são escapados antes de entrar na tabela, para que nenhum texto seja executado como HTML.
 * **Impressão do estoque:** o botão abre a impressão do navegador, e regras de impressão (`@media print`) escondem o menu e os botões para sair só a tabela.
 
 ## 🖼️ Telas
@@ -64,5 +65,5 @@ O endereço do banco fica em `js/firebase.js`. Para usar o seu:
 
 ## 👩‍💻 Autora
 
-**Inglid Sandeski**: estudante de Sistemas de Informação na UNEMAT.
-[GitHub](https://github.com/inglid-sandeski)
+**Inglid Sandeski**, estudante de Sistemas de Informação na UNEMAT.
+[Portfólio](https://inglid-sandeski.github.io) · [LinkedIn](https://www.linkedin.com/in/inglid-sandeski-1077861ba/) · [GitHub](https://github.com/inglid-sandeski)
